@@ -1,54 +1,55 @@
 # StockLog
 
-Java로 구현한 주식 정보 조회·시각화 데스크톱 애플리케이션입니다.  
-국내외 주가 데이터를 외부 API로 조회하고, Swing 기반 화면과 차트로 정보를 확인할 수 있도록 구현했습니다.
+Java로 만든 주식 매매 관리 데스크톱 애플리케이션입니다.
 
-<img width="1179" height="1355" alt="image" src="https://github.com/user-attachments/assets/4dad872e-f2b1-4412-a9d6-48697a8b355c" />
+공공데이터포털과 Alpha Vantage API에서 국내외 주가 데이터를 받아오고,  
+조회한 데이터를 Swing 화면과 차트로 확인할 수 있도록 구현했습니다.
 
+<img width="1179" height="1355" alt="StockLog 실행 화면" src="https://github.com/user-attachments/assets/4dad872e-f2b1-4412-a9d6-48697a8b355c" />
 
+## 구현 내용
 
-## 주요 기능
+주식 정보를 단순히 조회하는 데서 끝내지 않고, 한 화면에서 관심 종목과 보유 종목, 주가 정보, 매매 기록을 함께 확인할 수 있도록 구성했습니다.
 
-- 종목 코드를 기반으로 국내 주가 데이터 조회
-- 기준일, 종목명, 시장 구분, 종가, 시가, 고가 등 주가 정보 파싱
-- Alpha Vantage API를 활용한 미국 주식 데이터 조회
-- Swing 기반 주식 관리 화면 구성
-- JFreeChart를 활용한 주가 데이터 시각화
-- 로그인·회원가입, 종목 정보, 매수·매도 화면 관련 기능 구성
+- 종목 코드를 이용한 국내 주가 조회
+- 기준일, 종목명, 시장 구분, 시가·종가·고가 등 데이터 파싱
+- Alpha Vantage API를 이용한 미국 주식 데이터 조회
+- 관심 종목 및 보유 종목 화면 구성
+- 주식 매수·매도 기록 관리 화면 구현
+- JFreeChart를 이용한 주가 데이터 시각화
+- 로그인·회원가입 화면 구현
+- 관련 뉴스 조회 화면 구성
 
-## Tech Stack
+## 사용 기술
 
-- **Language**: Java
-- **UI**: Java Swing
-- **Data Visualization**: JFreeChart
-- **API / Data**: 공공데이터포털 주가 API, Alpha Vantage
-- **Data Processing**: JSON, XML, Gson, Jackson
-- **Web Parsing**: Jsoup
-- **Build**: Gradle
+**Java · Swing · JFreeChart · Gradle**
 
-## Project Structure
+데이터 조회와 처리를 위해 공공데이터포털 API, Alpha Vantage,  
+JSON/XML 파싱 라이브러리와 Jsoup을 사용했습니다.
 
-```
-src/
-├── Main.java                  # 국내 주가 API 조회 및 XML 파싱
-├── USstockChart.java          # 미국 주식 API 조회
-├── StockHome.java             # 주식 관리 화면
-└── stocklogmanipulation/
-    ├── Home.java              # 메인 화면
-    ├── LoginSignin.java       # 로그인·회원가입
-    ├── SellBuy.java           # 매수·매도 관련 화면 및 로직
-    ├── StockInfo.java         # 종목 정보
-    └── Panel*Action.java      # 화면별 기능 처리
-```
+## 코드 구성
 
-## What I Learned
+- `Main.java`  
+  국내 주가 API를 호출하고 XML 응답 데이터를 파싱합니다.
 
-- Java에서 HTTP 요청을 보내 외부 금융 데이터를 수집하고 파싱하는 흐름
-- XML·JSON 형태의 응답 데이터를 애플리케이션에서 사용할 수 있는 형태로 가공하는 방법
-- Swing을 활용한 데스크톱 UI 구성과 이벤트 기반 화면 처리
-- 주가 데이터를 사용자가 이해하기 쉽게 차트와 화면으로 표현하는 방법
+- `USstockChart.java`  
+  Alpha Vantage API를 이용해 미국 주식 데이터를 조회합니다.
 
-## Note
+- `Home.java`  
+  관심 종목, 보유 종목, 주가 차트, 매매 일지 등을 보여주는 메인 화면입니다.
 
-이 저장소는 학습 및 프로젝트 결과물을 정리한 저장소입니다.  
-외부 API 사용 시 개인 API Key 발급 및 설정이 필요합니다.
+- `LoginSignin.java`  
+  로그인 및 회원가입 화면을 담당합니다.
+
+- `SellBuy.java`  
+  주식 매수·매도 기록과 관련된 화면 및 로직을 담당합니다.
+
+- `StockInfo.java`  
+  종목 정보를 조회하고 화면에 표시합니다.
+
+## 구현하면서 다뤄본 것
+
+외부 API 요청부터 응답 데이터 파싱, 화면 표시까지 하나의 흐름으로 직접 연결해봤습니다.  
+또한 Swing의 이벤트 처리와 화면 구성, 주가 데이터를 차트와 테이블 형태로 표현하는 방법을 익혔습니다.
+
+> 외부 API를 실행하려면 개인 API Key 설정이 필요합니다.
