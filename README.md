@@ -3,6 +3,9 @@
 Java로 구현한 주식 정보 조회·시각화 데스크톱 애플리케이션입니다.  
 국내외 주가 데이터를 외부 API로 조회하고, Swing 기반 화면과 차트로 정보를 확인할 수 있도록 구현했습니다.
 
+<img width="1170" height="1344" alt="image" src="https://github.com/user-attachments/assets/26e2abb5-0918-4c2b-9f2e-35edec2eaada" />
+
+
 ## 주요 기능
 
 - 종목 코드를 기반으로 국내 주가 데이터 조회
